@@ -7,12 +7,12 @@ metadata:
   name: indexNow
 spec:
   enabled: true
-  requires: ">=2.20.0"
+  requires: ">=2.28.0"
   author:
     name: Handsome
     website: https://www.lik.cc
   logo: indexNowLogo.png
-  homepage: https://github.com/acanyo/plugin-IndexNowr#readme
+  homepage: https://github.com/acanyo/plugin-IndexNow#readme
   repo: https://github.com/acanyo/plugin-IndexNow
   issues: https://github.com/acanyo/plugin-IndexNow/issues
   settingName: plugin-indexNow-settings

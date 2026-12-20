@@ -10,13 +10,14 @@ import java.nio.file.Paths;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 import run.halo.app.core.extension.content.Post;
-import run.halo.app.extension.ExtensionClient;
+import run.halo.app.extension.ListOptions;
 import run.halo.app.extension.Metadata;
 import run.halo.app.extension.ReactiveExtensionClient;
 
@@ -130,8 +131,9 @@ public class PushIndexNowServiceImpl implements PushIndexNowService {
 
     @Override
     public Mono<Void> clearLogs() {
-        return client.list(HandsomeIndexNowLogs.class, null, null).flatMap(client::delete)
-        .then();
+        return client.listAll(HandsomeIndexNowLogs.class, new ListOptions(), Sort.unsorted())
+            .flatMap(client::delete)
+            .then();
     }
 
     private record IndexNowRequest(

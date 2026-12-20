@@ -1,9 +1,10 @@
-import { definePlugin } from "@halo-dev/console-shared";
+import { definePlugin } from "@halo-dev/ui-shared";
 import LogsView from "@/views/LogsView.vue";
-import {Dialog, IconUpload, Toast, VDropdownItem} from "@halo-dev/components";
+import { Dialog, IconUpload, Toast, VDropdownItem } from "@halo-dev/components";
 import { markRaw } from "vue";
+import { axiosInstance } from "@halo-dev/api-client";
 import type { ListedPost } from "@halo-dev/api-client";
-import axios, {AxiosError} from "axios";
+import { AxiosError } from "axios";
 
 export default definePlugin({
   components: {},
@@ -29,36 +30,38 @@ export default definePlugin({
     },
   ],
   extensionPoints: {
-    'post:list-item:operation:create': () => {
+    "post:list-item:operation:create": () => {
       return [
         {
           priority: 21,
           component: markRaw(VDropdownItem),
-          label: '同步IndexNow索引',
+          label: "同步IndexNow索引",
           visible: true,
           action: async (item?: ListedPost) => {
             if (!item) return;
             Dialog.warning({
-              title: '同步IndexNow索引',
-              description:
-                '确定同步此文章吗?',
+              title: "同步IndexNow索引",
+              description: "确定同步此文章吗?",
               onConfirm: async () => {
                 try {
-                  await axios.post(
+                  await axiosInstance.post(
                     `/apis/api.indexnow.lik.cc/v1alpha1/indexnow/push`,
                     item.post,
                     {
                       headers: {
-                        'Content-Type': 'application/json',
+                        "Content-Type": "application/json",
                       },
-                    }
+                    },
                   );
-                  Toast.success('同步IndexNow索引成功！');
+                  Toast.success("同步IndexNow索引成功！");
                 } catch (error) {
                   if (error instanceof AxiosError) {
                     const data = error.response?.data;
-                    const msg = typeof data === 'string' ? data : '同步失败，请重试';
+                    const msg =
+                      typeof data === "string" ? data : "同步失败，请重试";
                     Toast.error(msg);
+                  } else {
+                    Toast.error("同步失败，请重试");
                   }
                 }
               },

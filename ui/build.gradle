@@ -1,0 +1,30 @@
+plugins {
+    id 'base'
+    id "com.github.node-gradle.node" version "7.1.0"
+}
+
+group 'cc.lik.indexNow.ui'
+
+node {
+    version = '22.20.0'
+    pnpmVersion = '10.33.0'
+    download = true
+    workDir = file("${layout.buildDirectory.get().asFile}/nodejs")
+    pnpmWorkDir = file("${layout.buildDirectory.get().asFile}/pnpm")
+}
+
+tasks.register('pnpmBuild', PnpmTask) {
+    group = 'build'
+    description = 'Build the UI project using pnpm'
+    args = ['build']
+    dependsOn tasks.named('pnpmInstall')
+    inputs.dir(layout.projectDirectory.dir('src'))
+    inputs.files(fileTree(
+        dir: layout.projectDirectory,
+        includes: ['*.cjs', '*.ts', '*.js', '*.json', '*.yaml']))
+    outputs.dir(layout.buildDirectory.dir('dist'))
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('pnpmBuild')
+}
